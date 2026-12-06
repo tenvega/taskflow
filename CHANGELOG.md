@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.1.1
+
+### Added
+
+- A daily Vercel cron pings the database through `/api/keep-alive`, so the
+  free Supabase project isn't paused after 7 days without visitors.
+
+### Changed
+
+- Dependabot checks monthly instead of weekly and groups GitHub Actions
+  updates into one PR.
+- Next.js 16.5 and other minor updates.
+
+### Security
+
+- Patched `cross-spawn` and `minimatch` advisories in dev-only tooling.
+
 ## 2.1.0
 
 ### Changed

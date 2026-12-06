@@ -1,13 +1,19 @@
 version: 2
 updates:
+  # Monthly, so updates arrive as one small batch instead of weekly emails.
+  # Minor and patch updates share one PR; each major update gets its own,
+  # because majors can break things and should be judged one at a time.
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       minor-and-patch:
         update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
