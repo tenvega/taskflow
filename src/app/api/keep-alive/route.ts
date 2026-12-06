@@ -19,7 +19,9 @@ export async function GET() {
   const supabase = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
-  const { error } = await supabase.from("tasks").select("id", { head: true }).limit(1);
+  // A GET, not a HEAD: the error code arrives in the response body, which a
+  // HEAD response doesn't have.
+  const { error } = await supabase.from("tasks").select("id").limit(1);
 
   // A five-character SQLSTATE (42501, permission denied) means Postgres
   // answered. Anything else (a network error, or a paused project) doesn't.
