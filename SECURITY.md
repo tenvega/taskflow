@@ -94,7 +94,11 @@ was deleted on 2026-11-22, so they no longer grant access to anything.
 - **Idempotent writes:** focus sessions carry a client-generated UUID, so a
   retry can't create duplicates.
 - **Supply chain:** `npm audit` gates CI, Dependabot updates npm packages and
-  Actions weekly, and the CI token is read-only.
+  Actions monthly, and the CI token is read-only.
+- **Keep-alive:** a daily Vercel cron calls the public `/api/keep-alive` route
+  so the free Supabase project isn't paused after 7 idle days. It queries as
+  `anon`, which has no table privileges, so Postgres refuses it: nothing is
+  read or written, and it needs no secret.
 
 ## Known trade-offs
 
@@ -123,4 +127,5 @@ was deleted on 2026-11-22, so they no longer grant access to anything.
 - [ ] API settings: set Max Rows to 5000 to match `supabase/config.toml`.
 - [ ] Vercel env: `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
       No secret keys.
+- [ ] Vercel → Settings → Cron Jobs: confirm `/api/keep-alive` is listed (from `vercel.json`).
 - [ ] Run Supabase's Security Advisor and resolve any findings.
